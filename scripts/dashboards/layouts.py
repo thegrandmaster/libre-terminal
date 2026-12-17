@@ -309,6 +309,17 @@ DASHBOARDS = [
     ], groups=[dict(SYMBOL, value="SPY"), {"name": "Fund", "paramName": "symbol", "value": "VFIAX"}], more=["etf/*"]),
 
     # ============================================================ RATES & CREDIT
+    D("treasury-demand", "Treasury Foreign Holdings", "rates",
+      "Research: foreign demand for U.S. Treasury securities, Europe's reported positions and financial centres.", [
+        T("European Debt Demand", groups=[], rows=[
+            [X("treasury_holdings", 20, 18, scope="europe", metric="holdings", title="Europe vs Japan and China"),
+             X("treasury_holdings", 20, 18, scope="europe_total", metric="share", title="Europe share of foreign Treasury holdings")],
+            [X("treasury_holdings", 20, 18, scope="hubs", metric="holdings", title="European financial centres"),
+             X("treasury_holdings", 20, 18, scope="europe_total", metric="net_sales", title="Europe: monthly net Treasury purchases")],
+            [X("treasury_holdings", 20, 18, scope="europe_total", metric="valuation", title="Europe: long-term valuation changes"),
+             X("treasury_holdings", 20, 18, scope="hubs", metric="short_term", title="European centres: short-term Treasury holdings")],
+        ]),
+    ]),
     D("rates", "Rates & Curves", "rates", "Government yield curves by country, policy rates, money markets, swaps and policy expectations.", [
         T("Global", rows=[[X("global_yields", 24, 22), X("yield_curves", 16, 22)],
                           [X("policy_rates", 14, 20), X("policy_rate_history", 13, 20), X("rates_by_country", 13, 20)]], groups=[]),

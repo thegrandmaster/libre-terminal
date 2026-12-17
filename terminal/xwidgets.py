@@ -600,6 +600,7 @@ def widgets():
     out.extend(_plumbing())
     out.extend(_sec_events())
     out.extend(_credit())
+    out.append(_treasury_holdings())
     return columns.stamp_x_units({w["widgetId"]: w for w in out})      # every number column declares its unit
 
 
@@ -905,3 +906,14 @@ def _credit():
                  _col("dpd90_pct", "90+ days", tip="Past due 90 days or more, percent of principal.", **pct),
                  _col("chargeoff_ann_pct", "Net charge-offs", tip="Charge-offs minus recoveries, year to date annualized, percent of principal.", **pct)]),
     ]
+
+
+def _treasury_holdings():
+    from composite.rates import treasury_holdings as tic
+    return _w("x_treasury_holdings", "Treasury foreign holdings", "Monthly U.S. Treasury TIC holdings by reported foreign residence, "
+              "share of global foreign holdings, net sales and valuation changes. Holdings history from 2011; expanded SLT flows from February 2023. "
+              "Custody location does not establish beneficial ownership.", "chart", "/x/treasury_holdings",
+              [_p("scope", "Countries", "europe", options=tic.options(tic.SCOPES)),
+               _p("metric", "Measure", "holdings", options=tic.options(tic.METRICS))],
+              "Rates", ["U.S. Treasury TIC"], w=20, h=18, raw=True, refetch=3600000, dynamicSource=True,
+              strip=[RANGE_STRIP, {"param": "scope", "kind": "param"}, {"param": "metric", "kind": "param"}])
